@@ -10,7 +10,7 @@ import urllib.parse
 import requests
 
 from utils.logger import log
-from utils.rate_limiter import RateLimiter
+from services.rate_limiter import RateLimiter
 
 
 class TwitterService:
@@ -79,7 +79,7 @@ class TwitterService:
         return r.json()
 
     def post_tweet(self, text, media_ids=None):
-        self.rate.wait_if_needed()
+        self.rate.wait()
 
         payload = {"text": text}
         if media_ids:
@@ -88,7 +88,7 @@ class TwitterService:
         return self._request("POST", self.POST_TWEET_URL, payload)
 
     def post_reply(self, text, reply_to_id):
-        self.rate.wait_if_needed()
+        self.rate.wait()
 
         payload = {
             "text": text,
